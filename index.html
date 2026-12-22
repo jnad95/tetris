@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TETRIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <p class="eyebrow">ARCADE / 01</p>
+          <h1>TETRIS</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-pause" class="btn btn-ghost" aria-label="Pause game">
+          <span class="btn-icon" id="pause-icon">⏸</span>
+          <span id="pause-label">Pause</span>
+        </button>
+        <button id="btn-restart" class="btn btn-primary" aria-label="Restart game">
+          <span class="btn-icon">↻</span>
+          <span>New Game</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-shell">
+      <aside class="panel panel-left">
+        <div class="card">
+          <p class="card-label">Hold</p>
+          <div class="mini-board-wrap">
+            <canvas id="hold-canvas" width="120" height="120" class="mini-board"></canvas>
+            <div id="hold-empty" class="mini-empty">—</div>
+          </div>
+          <p class="hint">Press <kbd>C</kbd></p>
+        </div>
+
+        <div class="card stats-card">
+          <div class="stat">
+            <p class="stat-label">Score</p>
+            <p class="stat-value" id="score">0</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <p class="stat-label">Level</p>
+            <p class="stat-value" id="level">1</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <p class="stat-label">Lines</p>
+            <p class="stat-value" id="lines">0</p>
+          </div>
+        </div>
+
+        <div class="card controls-card">
+          <p class="card-label">Controls</p>
+          <ul class="controls-list">
+            <li><kbd>←</kbd><kbd>→</kbd><span>Move</span></li>
+            <li><kbd>↑</kbd><span>Rotate</span></li>
+            <li><kbd>↓</kbd><span>Soft drop</span></li>
+            <li><kbd>Space</kbd><span>Hard drop</span></li>
+            <li><kbd>C</kbd><span>Hold</span></li>
+            <li><kbd>P</kbd><span>Pause</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="board-stage">
+        <div class="board-frame">
+          <div class="board-glow"></div>
+          <canvas id="board" width="300" height="600" class="board-canvas" aria-label="Tetris game board" role="img"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-card">
+              <p class="overlay-eyebrow" id="overlay-eyebrow">GAME OVER</p>
+              <h2 class="overlay-title" id="overlay-title">Nice run.</h2>
+              <p class="overlay-score">Score <span id="overlay-score">0</span></p>
+              <div class="overlay-stats">
+                <div><span class="overlay-stat-label">Level</span><span id="overlay-level">1</span></div>
+                <div><span class="overlay-stat-label">Lines</span><span id="overlay-lines">0</span></div>
+              </div>
+              <button id="btn-play-again" class="btn btn-primary btn-large">Play Again</button>
+              <p class="overlay-hint">or press <kbd>Enter</kbd></p>
+            </div>
+          </div>
+          <div id="pause-overlay" class="overlay hidden">
+            <div class="overlay-card overlay-card-small">
+              <p class="overlay-eyebrow">PAUSED</p>
+              <h2 class="overlay-title">Take a breather.</h2>
+              <button id="btn-resume" class="btn btn-primary btn-large">Resume</button>
+              <p class="overlay-hint">or press <kbd>P</kbd></p>
+            </div>
+          </div>
+        </div>
+        <p class="board-footer">
+          <span class="live-dot"></span>
+          <span id="status-text">Playing</span>
+        </p>
+      </section>
+
+      <aside class="panel panel-right">
+        <div class="card">
+          <p class="card-label">Next</p>
+          <div class="next-stack">
+            <canvas id="next-canvas-0" width="120" height="120" class="mini-board next-main"></canvas>
+            <div class="next-small-row">
+              <canvas id="next-canvas-1" width="80" height="80" class="mini-board next-small"></canvas>
+              <canvas id="next-canvas-2" width="80" height="80" class="mini-board next-small"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tips-card">
+          <p class="card-label">Tip</p>
+          <p class="tip-text" id="tip-text">Clear 4 lines at once for a <span class="accent">Tetris</span> bonus.</p>
+        </div>
+
+        <div class="card vibe-card">
+          <div class="vibe-row">
+            <span class="vibe-label">High score</span>
+            <span class="vibe-value" id="high-score">0</span>
+          </div>
+          <p class="vibe-note">Saved locally on this device.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Built with precision. <span class="footer-muted">Drop in and zone out.</span></p>
+      <p class="footer-muted">v1.0</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

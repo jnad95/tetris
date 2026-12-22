@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: JavaScript syntax check
+        run: node --check app.js
+
+      - name: Verify required files exist
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f app.js
+          test -f README.md
+
+      - name: Basic HTML sanity checks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          required = [
+              '<!DOCTYPE html>',
+              '<canvas id="board"',
+              'id="hold-canvas"',
+              'id="next-canvas-0"',
+              'src="app.js"',
+              'href="style.css"',
+          ]
+          missing = [r for r in required if r not in html]
+          if missing:
+              raise SystemExit('Missing required HTML markers: ' + ', '.join(missing))
+          print('HTML checks passed')
+          PY
+
+      - name: Basic JS reference checks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          js = Path('app.js').read_text(encoding='utf-8')
+          required = [
+              "document.getElementById('board')",
+              "function startGame()",
+              "function togglePause()",
+              "function hardDrop()",
+              "function holdPiece()",
+              "window.addEventListener('keydown'",
+          ]
+          missing = [r for r in required if r not in js]
+          if missing:
+              raise SystemExit('Missing required JS markers: ' + ', '.join(missing))
+          print('JS checks passed')
+          PY
