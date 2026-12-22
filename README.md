@@ -68,6 +68,10 @@ Level increases every 10 lines cleared.
 └── .gitignore      # Ignored local/generated files
 ```
 
+## Live Site
+
+- GitHub Pages: https://jnad95.github.io/tetris/
+
 ## GitHub Actions / Deployment
 
 - **CI** (`.github/workflows/ci.yml`): runs on push/PR, performs basic static checks (JS syntax check and HTML file validation).
